@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#fbfbfd">
   <meta property="og:title" content="帐旅 PennyTrace">
   <meta property="og:description" content="拍张小票，AI 帮你记好账。Snap a receipt, and every penny is clear.">
-  <meta property="og:image" content="https://willraylei.github.io/PennyTrace/assets/zh/header.jpg">
+  <meta property="og:image" content="https://pennytrace.alexleilabs.com/assets/zh/header.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/icon.png">
@@ -89,19 +89,22 @@
     .bg-gray { background: var(--gray); }
 
     /* ---------- 首屏 ---------- */
-    .hero { background: linear-gradient(#fbfbfd, #fff); overflow: hidden; padding-top: 72px; --p: 0; }
-    .hero .eb { color: var(--ink); }
-    .hero .h-xl { margin-top: 4px; }
-    .hero .lede { margin-top: 22px; }
-    .hero-cta { display: flex; gap: 28px; justify-content: center; align-items: center; margin-top: 30px; flex-wrap: wrap; }
-    .stage { position: relative; height: 720px; margin-top: 64px; }
-    .stage::before { content: ""; position: absolute; left: 50%; top: 22%; width: 980px; height: 560px; margin-left: -490px; background: radial-gradient(closest-side, rgba(63, 220, 154, .28), transparent); filter: blur(20px); }
-    .hp { position: absolute; top: 0; left: 50%; transition: opacity .6s; }
-    .hp.c { transform: translate(-50%, calc(var(--p) * -30px)); z-index: 2; }
-    .hp.l { transform: translate(calc(-50% - 290px - var(--p) * 70px), calc(76px + var(--p) * 20px)) rotate(calc(var(--p) * -3deg)); }
-    .hp.r { transform: translate(calc(-50% + 290px + var(--p) * 70px), calc(76px + var(--p) * 20px)) rotate(calc(var(--p) * 3deg)); }
-    .hp.l .iphone, .hp.r .iphone { zoom: .84; }
-    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; color: var(--ink2); font-size: 14px; margin: 0; padding: 0 0 80px; list-style: none; }
+    .hero { background: linear-gradient(#fbfbfd, #fff); overflow: hidden; padding: 48px 0 20px; }
+    .hero .eb { color: var(--brand-ink); }
+    .hero-grid { display: flex; align-items: center; justify-content: center; gap: 48px; }
+    .hero-copy { max-width: 600px; min-width: 0; text-align: left; }
+    .hero .h-xl { margin-top: 4px; font-size: 60px; line-height: 1.05; }
+    .hero .lede { margin-top: 18px; }
+    .hero-cta { display: flex; gap: 22px 28px; justify-content: flex-start; align-items: center; margin-top: 26px; flex-wrap: wrap; }
+    .hero .btn { padding: 14px 26px; font-size: 18px; }
+    /* 竖屏上架短片：桌面放在文案右侧，高度限制在首屏内 */
+    .promo-slot { position: relative; flex: none; width: min(280px, 100%, calc((100vh - 190px) * 9 / 16)); }
+    .promo-slot::before { content: ""; position: absolute; left: 50%; top: 18%; width: 140%; height: 58%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(63, 220, 154, .38), transparent 72%); filter: blur(16px); z-index: 0; pointer-events: none; }
+    .promo { position: relative; z-index: 1; display: block; aspect-ratio: 9 / 16; border-radius: 32px; overflow: hidden; background: #000; box-shadow: 0 28px 60px -24px rgba(12, 61, 42, .55), 0 10px 24px -16px rgba(0, 0, 0, .4); }
+    .promo:hover { text-decoration: none; }
+    .promo:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+    .promo video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; pointer-events: none; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; color: var(--ink2); font-size: 14px; margin: 28px 0 0; padding: 0 0 36px; list-style: none; }
     .chips li::before { content: "✓"; color: var(--brand); font-weight: 700; margin-right: 6px; }
 
     /* ---------- 数字 ---------- */
@@ -201,9 +204,9 @@
     .faq details p { margin: -6px 4px 26px; color: var(--ink2); font-size: 17px; max-width: 700px; }
 
     /* ---------- 结尾 ---------- */
-    .final { text-align: center; padding: 140px 0 150px; }
-    .final img { width: 128px; height: 128px; border-radius: 29px; margin: 0 auto 30px; box-shadow: 0 24px 50px -20px rgba(12, 61, 42, .5); }
-    .final .hero-cta { margin-top: 34px; }
+    .final { text-align: center; padding: 120px 0 140px; }
+    .final .lede { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .final .hero-cta { justify-content: center; margin-top: 34px; }
 
     footer { background: var(--gray); color: var(--ink2); font-size: 12px; line-height: 1.5; padding: 22px 0 28px; letter-spacing: -0.01em; }
     footer .note { padding-bottom: 14px; border-bottom: 1px solid var(--line); margin: 0; }
@@ -448,6 +451,12 @@
     @media (max-width: 833px) {
       .glinks { display: none; }
       .gnav .switch { margin-left: auto; }
+      .hero { padding-top: 28px; }
+      .hero-grid { flex-direction: column; gap: 28px; }
+      .hero-copy { max-width: 640px; text-align: center; }
+      .hero .h-xl { font-size: 48px; }
+      .hero .hero-cta { justify-content: center; }
+      .promo-slot { width: min(220px, 68vw); }
       .ft, .ft.flip { grid-template-columns: 1fr; padding: 52px 28px 48px; text-align: center; gap: 44px; }
       .ft.flip .txt { order: 0; }
       .ft .points { text-align: left; max-width: 420px; margin-left: auto; margin-right: auto; }
@@ -466,16 +475,21 @@
       .eb { font-size: 19px; }
       .pad { padding: 80px 0; }
       .lnav .lk { display: none; }
-      .hero { padding-top: 48px; }
-      .hp.l, .hp.r { display: none; }
-      .stage { height: 600px; margin-top: 48px; }
-      .hp.c .iphone { zoom: .9; }
+      .hero { padding: 16px 0 8px; }
+      .hero .h-xl { font-size: 44px; }
+      .hero .lede { margin-top: 12px; }
+      .hero-cta { margin-top: 18px; }
+      .promo-slot { width: min(200px, 62vw); }
+      .chips { margin-top: 22px; padding-bottom: 28px; }
       .ft .iphone { zoom: .9; }
       .bento { grid-template-columns: 1fr; }
       .watch { flex-direction: column; text-align: center; }
       .faq summary { font-size: 19px; }
       footer .row .links { margin-left: 0; }
       footer .row .links a:first-child { padding-left: 0; }
+    }
+    @media (max-width: 380px) {
+      .hero .h-xl { font-size: 40px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -486,6 +500,8 @@
     }
     /* 标题行尾的全角标点只占半格，居中时不被空白推偏 */
     .pe { margin-right: -0.5em; }
+    footer .lab-parent, footer .icp a { color: #424245; }
+    footer .icp { padding-top: 8px; }
   </style>
 </head>
 <body>
@@ -519,24 +535,26 @@
     </div>
   </nav>
 
-  <header class="hero center" id="top">
-    <div class="w">
-      <p class="eb rv"><span lang="zh-Hans">帐旅 · PennyTrace</span><span lang="en">PennyTrace</span></p>
-      <h1 class="h-xl rv">
-        <span lang="zh-Hans">小票一拍<span class="pe">，</span><br><span class="grad">每笔都清楚<span class="pe">。</span></span></span>
-        <span lang="en">Snap a receipt.<br><span class="grad">Every penny, clear.</span></span>
-      </h1>
-      <p class="lede rv" lang="zh-Hans">拍一下小票，AI 帮你填好商家、金额、日期和分类，确认就能保存。从拿出手机到记好一笔，不超过 10 秒。</p>
-      <p class="lede rv" lang="en">Take a photo of a receipt and AI fills in the merchant, amount, date and category. Confirm and save. From pocket to logged in under 10 seconds.</p>
-      <div class="hero-cta rv">
-        <a class="btn js-store" href="#download"><span class="js-store-label" lang="zh-Hans">即将登陆 App Store</span><span class="js-store-label" lang="en">Coming soon to the App Store</span></a>
-        <a class="more" href="#features"><span lang="zh-Hans">看看能做什么</span><span lang="en">See what it does</span></a>
+  <header class="hero" id="top">
+    <div class="w hero-grid">
+      <div class="hero-copy">
+        <p class="eb"><span lang="zh-Hans">现已上架 App Store</span><span lang="en">Now on the App Store</span></p>
+        <h1 class="h-xl">
+          <span lang="zh-Hans">小票一拍<span class="pe">，</span><br><span class="grad">每笔都清楚<span class="pe">。</span></span></span>
+          <span lang="en">Snap a receipt.<br><span class="grad">Every penny, clear.</span></span>
+        </h1>
+        <p class="lede" lang="zh-Hans">拍一下小票，AI 帮你填好商家、金额、日期和分类，确认就能保存。从拿出手机到记好一笔，不超过 10 秒。</p>
+        <p class="lede" lang="en">Take a photo of a receipt and AI fills in the merchant, amount, date and category. Confirm and save. From pocket to logged in under 10 seconds.</p>
+        <div class="hero-cta">
+          <a class="btn js-store" href="#download"><span class="js-store-label" lang="zh-Hans">即将登陆 App Store</span><span class="js-store-label" lang="en">Coming soon to the App Store</span></a>
+          <a class="more" href="#features"><span lang="zh-Hans">看看能做什么</span><span lang="en">See what it does</span></a>
+        </div>
       </div>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="hp l"><div class="slot" data-mock="overview"><img data-shot="02-overview" src="assets/zh/02-overview.jpg" alt="" width="640" height="1089"></div></div>
-      <div class="hp c"><div class="slot" data-mock="scan"><img data-shot="01-scan" src="assets/zh/01-scan.jpg" alt="" width="640" height="1089"></div></div>
-      <div class="hp r"><div class="slot" data-mock="stats"><img data-shot="04-stats" src="assets/zh/04-stats.jpg" alt="" width="640" height="1089"></div></div>
+      <div class="promo-slot">
+        <a class="promo js-store" href="#download" aria-label="前往 App Store 下载帐旅">
+          <video class="promo-video" src="assets/available-in-app-store.mp4" poster="assets/available-in-app-store-poster.jpg" width="1080" height="1920" muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+        </a>
+      </div>
     </div>
     <ul class="chips">
       <li><span lang="zh-Hans">不用注册</span><span lang="en">No account</span></li>
@@ -587,7 +605,7 @@
             <li><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span lang="zh-Hans"><b>相册更清爽。</b>保存后可以顺手删除原照片。</span><span lang="en"><b>Tidy Photos.</b> Delete the original photo after saving, if you like.</span></li>
           </ul>
         </div>
-        <div class="ph"><div class="slot" data-mock="scan"><img data-shot="01-scan" src="assets/zh/01-scan.jpg" alt="" loading="lazy" width="640" height="1089"></div></div>
+        <div class="ph"><div class="slot" data-mock="scan"><img data-shot="01-scan" src="assets/zh/01-scan.jpg" alt="" loading="lazy" decoding="async" width="640" height="1089"></div></div>
       </div>
 
       <div class="ft flip rv">
@@ -597,7 +615,7 @@
           <p lang="zh-Hans">本月支出、预算进度、近 7 天走势和最近账单都在一页。<b>每记一笔，数字和图表马上跟着变。</b>快速记账条常驻底部，一点就能记。</p>
           <p lang="en">Monthly spending, budget progress, the last 7 days and recent expenses on one screen. <b>Every new expense updates the numbers and chart instantly.</b> The quick-add bar is always one tap away.</p>
         </div>
-        <div class="ph"><div class="slot" data-mock="overview"><img data-shot="02-overview" src="assets/zh/02-overview.jpg" alt="" loading="lazy" width="640" height="1089"></div></div>
+        <div class="ph"><div class="slot" data-mock="overview"><img data-shot="02-overview" src="assets/zh/02-overview.jpg" alt="" loading="lazy" decoding="async" width="640" height="1089"></div></div>
       </div>
 
       <div class="ft rv">
@@ -608,7 +626,7 @@
           <p lang="en">Weekly, monthly, yearly or custom stats with <b>category breakdowns, daily spending and trends</b>. Pick the charts you care about and arrange them your way.</p>
           <span class="hint"><span lang="zh-Hans">试试点手机上的“周 / 月 / 年”</span><span lang="en">Try tapping Week, Month or Year on the phone</span></span>
         </div>
-        <div class="ph"><div class="slot" data-mock="stats"><img data-shot="04-stats" src="assets/zh/04-stats.jpg" alt="" loading="lazy" width="640" height="1089"></div></div>
+        <div class="ph"><div class="slot" data-mock="stats"><img data-shot="04-stats" src="assets/zh/04-stats.jpg" alt="" loading="lazy" decoding="async" width="640" height="1089"></div></div>
       </div>
 
       <div class="ft flip rv">
@@ -619,7 +637,7 @@
           <p lang="en"><b>Spending calendar, time of day, cash flow, top merchants, budget pace</b> and more. Pick from the chart library and drag to reorder, and Insights shows exactly what you care about.</p>
           <span class="hint"><span lang="zh-Hans">点手机上的图表名称切换</span><span lang="en">Tap a chart name on the phone to switch</span></span>
         </div>
-        <div class="ph"><div class="slot" data-mock="charts"><img data-shot="04-stats" src="assets/zh/04-stats.jpg" alt="" loading="lazy" width="640" height="1089"></div></div>
+        <div class="ph"><div class="slot" data-mock="charts"><img data-shot="04-stats" src="assets/zh/04-stats.jpg" alt="" loading="lazy" decoding="async" width="640" height="1089"></div></div>
       </div>
 
       <div class="ft dark rv">
@@ -634,7 +652,7 @@
             <li><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span lang="zh-Hans"><b>省钱建议。</b>具体到每周可以少做什么。</span><span lang="en"><b>Ways to save.</b> Specific, down to the week.</span></li>
           </ul>
         </div>
-        <div class="ph"><div class="slot" data-mock="ai"><img data-shot="05-ai" src="assets/zh/05-ai.jpg" alt="" loading="lazy" width="640" height="1089"></div></div>
+        <div class="ph"><div class="slot" data-mock="ai"><img data-shot="05-ai" src="assets/zh/05-ai.jpg" alt="" loading="lazy" decoding="async" width="640" height="1089"></div></div>
       </div>
 
       <div class="ft flip rv">
@@ -644,7 +662,7 @@
           <p lang="zh-Hans">设好月度、年度和分类预算，<b>用掉 80% 和超支时提醒你</b>。房租、会员这类固定支出设成周期账单，到期自动入账。</p>
           <p lang="en">Set monthly, yearly and category budgets, with <b>alerts at 80% and when you go over</b>. Rent and memberships become recurring bills that log themselves.</p>
         </div>
-        <div class="ph"><div class="slot" data-mock="budget"><img data-shot="06-budget" src="assets/zh/06-budget.jpg" alt="" loading="lazy" width="640" height="1089"></div></div>
+        <div class="ph"><div class="slot" data-mock="budget"><img data-shot="06-budget" src="assets/zh/06-budget.jpg" alt="" loading="lazy" decoding="async" width="640" height="1089"></div></div>
       </div>
     </div>
   </section>
@@ -663,7 +681,7 @@
         <div class="bt" style="--c:#8A50E0"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><h4><span lang="zh-Hans">小组件</span><span lang="en">Widgets</span></h4><p lang="zh-Hans">主屏幕和锁屏直接看本月支出。</p><p lang="en">This month's spending on your Home Screen and Lock Screen.</p></div>
         <div class="bt" style="--c:#2D8CF0"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg><h4><span lang="zh-Hans">iCloud 同步</span><span lang="en">iCloud Sync</span></h4><p lang="zh-Hans">iPhone 和 iPad 之间同步，由你决定是否开启。</p><p lang="en">Sync between iPhone and iPad, only if you turn it on.</p></div>
         <div class="bt" style="--c:#18A0A0"><svg viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><h4><span lang="zh-Hans">导出与备份</span><span lang="en">Export & backup</span></h4><p lang="zh-Hans">导出 CSV，备份和恢复全部数据。</p><p lang="en">Export to CSV, and back up or restore everything.</p></div>
-        <div class="bt" style="--c:#1d1d1f"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.8"/><path d="M4 8l8 1.5L20 8M12 9.5V14m0 0-3 7m3-7 3 7"/></svg><h4><span lang="zh-Hans">人人可用</span><span lang="en">Accessible</span></h4><p lang="zh-Hans">支持深色模式、动态字体和旁白。</p><p lang="en">Dark Mode, Dynamic Type and VoiceOver.</p></div>
+        <div class="bt" style="--c:#1d1d1f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.2" r="1.45"/><path d="M7.2 11c1.7.85 3.2 1.25 4.8 1.25s3.1-.4 4.8-1.25M12 12.25v3.1M9.3 19.3 12 15.5l2.7 3.8"/></svg><h4><span lang="zh-Hans">无障碍</span><span lang="en">Accessible</span></h4><p lang="zh-Hans">支持深色模式、动态字体和旁白。</p><p lang="en">Dark Mode, Dynamic Type and VoiceOver.</p></div>
       </div>
     </div>
   </section>
@@ -679,11 +697,11 @@
       <div class="devs" style="text-align: left;">
         <figure class="dev rv">
           <figcaption class="cap"><b>iPhone Duo</b><span lang="zh-Hans">展开就是一块大屏，侧边栏单手就能切换。</span><span lang="en">Unfold for a big canvas, with a sidebar that's easy to reach.</span></figcaption>
-          <div class="im"><img data-shot="duo" src="assets/zh/duo.jpg" alt="" loading="lazy" width="900" height="976"></div>
+          <div class="im"><img data-shot="duo" src="assets/zh/duo.jpg" alt="" loading="lazy" decoding="async" width="900" height="976"></div>
         </figure>
         <figure class="dev rv">
           <figcaption class="cap"><b>iPad</b><span lang="zh-Hans">大屏看账更舒服，支持台前调度和分屏浏览。</span><span lang="en">More room for your numbers, with Stage Manager and Split View.</span></figcaption>
-          <div class="im"><img data-shot="ipad" src="assets/zh/ipad.jpg" alt="" loading="lazy" width="1600" height="1152"></div>
+          <div class="im"><img data-shot="ipad" src="assets/zh/ipad.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1152"></div>
         </figure>
       </div>
       <div class="watch rv" style="text-align: left;">
@@ -811,7 +829,7 @@
 
   <section class="final" id="download">
     <div class="w rv">
-      <img src="assets/icon.png" alt="" width="128" height="128">
+      <p class="eb"><span lang="zh-Hans">现已上架 App Store</span><span lang="en">Now on the App Store</span></p>
       <h2 class="h-l"><span lang="zh-Hans">从下一张小票开始<span class="pe">。</span></span><span lang="en">Start with your next receipt.</span></h2>
       <p class="lede" lang="zh-Hans">帐旅，记下每一笔花销。</p>
       <p class="lede" lang="en">PennyTrace keeps track of every penny.</p>
@@ -827,20 +845,21 @@
       <p class="note" lang="zh-Hans">“拍照记账”画面为模拟器中的真实操作录屏，所用小票与商家均为虚构示例；其余手机画面为演示，金额与账单均为示例数据。Apple、iPhone、iPad、Apple Watch、iCloud 和面容 ID 是 Apple Inc. 的商标。</p>
       <p class="note" lang="en">The receipt-scanning clip is a real recording in the iOS Simulator using a fictional sample receipt and merchant; other phone screens are demonstrations with sample data. Apple, iPhone, iPad, Apple Watch, iCloud and Face ID are trademarks of Apple Inc.</p>
       <div class="row">
-        <span>© 2026 Alex Lei <span lang="zh-Hans">雷斌</span></span>
+        <span>© 2026 PennyTrace · <a class="lab-parent" href="https://alexleilabs.com/" target="_blank" rel="noopener"><span lang="zh-Hans">AlexLeiLabs 旗下产品</span><span lang="en">A product by AlexLeiLabs</span></a></span>
         <div class="links">
           <a href="privacy-policy.html"><span lang="zh-Hans">隐私政策</span><span lang="en">Privacy Policy</span></a>
           <a href="support.html"><span lang="zh-Hans">技术支持</span><span lang="en">Support</span></a>
           <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"><span lang="zh-Hans">使用条款</span><span lang="en">Terms of Use</span></a>
-          <a href="mailto:AlexLeiBin1@gmail.com">AlexLeiBin1@gmail.com</a>
+          <a href="mailto:support@alexleilabs.com">support@alexleilabs.com</a>
         </div>
       </div>
+      <div class="icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026096552号</a></div>
     </div>
   </footer>
 
   <script>
-    // 上架后填入 App Store Connect 里的 Apple ID（纯数字），下载按钮就会指向 App Store。
-    const APP_STORE_ID = "";
+    // App Store Connect 里的 Apple ID（纯数字）。有值时，下载按钮指向 App Store。
+    const APP_STORE_ID = "6825601268";
 
     if (APP_STORE_ID) {
       document.querySelectorAll(".js-store").forEach(a => { a.href = `https://apps.apple.com/app/id${APP_STORE_ID}`; });
@@ -869,10 +888,32 @@
         : "帐旅 PennyTrace · 拍张小票，AI 帮你记好账";
       document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
       document.querySelectorAll("img[data-shot]").forEach(img => { img.src = `assets/${lang}/${img.dataset.shot}.jpg`; });
+      const promoLink = document.querySelector(".promo");
+      if (promoLink) promoLink.setAttribute("aria-label", lang === "en" ? "Download PennyTrace on the App Store" : "前往 App Store 下载帐旅");
       try { localStorage.setItem("pt-lang", lang); } catch (e) {}
     }
     document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
     setLang(params.get("lang") || saved || browserLang);
+
+    // 上架短片在首屏自动播放；滚出画面后暂停。减少动态效果或 ?static 时停在海报（成片最后一帧）
+    const promoVideo = document.querySelector(".promo-video");
+    if (promoVideo) {
+      const startPromo = () => { if (!STILL) promoVideo.play().catch(() => {}); };
+      if (STILL) {
+        promoVideo.removeAttribute("autoplay");
+        promoVideo.autoplay = false;
+        promoVideo.pause();
+        promoVideo.preload = "none";
+        promoVideo.removeAttribute("src");
+        promoVideo.load();
+      } else if ("IntersectionObserver" in window) {
+        const promoIO = new IntersectionObserver(entries => {
+          entries.forEach(e => { if (e.isIntersecting) startPromo(); else promoVideo.pause(); });
+        }, { threshold: 0 });
+        promoIO.observe(promoVideo);
+        startPromo();
+      }
+    }
 
     // ---------- 小工具 ----------
     const T = (zh, en) => `<span lang="zh-Hans">${zh}</span><span lang="en">${en}</span>`;
@@ -1294,11 +1335,11 @@
 
     // ---------- 拍照识别：模拟器里真实操作的录屏（示例小票，商家为虚构），看得见时播放 ----------
     MOCKS.scan = {
-      render: () => `<div class="iphone"><div class="scr vid"><video src="assets/scan-demo.mp4" poster="assets/scan-poster.jpg" muted loop playsinline preload="metadata" aria-label="在模拟器中扫描一张示例收据并保存的演示"></video></div></div>`,
+      render: () => `<div class="iphone"><div class="scr vid"><video src="assets/scan-demo.mp4" poster="assets/scan-poster.jpg" muted loop playsinline preload="none" aria-label="在模拟器中扫描一张示例收据并保存的演示"></video></div></div>`,
       ctl(root) {
         const v = root.querySelector("video");
         return {
-          start() { if (!STILL) v.play().catch(() => {}); },
+          start() { if (STILL) return; const go = () => v.play().catch(() => {}); if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true }); },
           stop() { v.pause(); }
         };
       }
